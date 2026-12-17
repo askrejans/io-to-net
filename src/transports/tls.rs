@@ -24,13 +24,11 @@ fn certs(path: &str) -> Result<Vec<CertificateDer<'static>>> {
 }
 
 pub fn server_config(cfg: &TlsTransportConfig) -> Result<Arc<ServerConfig>> {
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
     let chain = certs(&cfg.cert)?;
     // PKCS#8, PKCS#1 (RSA) and SEC1 (EC) keys are all accepted.
     let key = PrivateKeyDer::from_pem_file(&cfg.key)
         .with_context(|| format!("no private key in {}", cfg.key))?;
-    let builder = ServerConfig::builder_with_provider(provider.clone())
-        .with_safe_default_protocol_versions()?;
+    let builder = ServerConfig::builder();
     let builder = match &cfg.client_ca {
         None => builder.with_no_client_auth(),
         Some(ca) => {
@@ -41,7 +39,7 @@ pub fn server_config(cfg: &TlsTransportConfig) -> Result<Arc<ServerConfig>> {
                     .with_context(|| format!("bad CA certificate in {ca}"))?;
             }
             builder.with_client_cert_verifier(
-                WebPkiClientVerifier::builder_with_provider(Arc::new(roots), provider)
+                WebPkiClientVerifier::builder(Arc::new(roots))
                     .build()
                     .context("client CA")?,
             )

@@ -129,7 +129,19 @@ mod tests {
         let kinds: Vec<_> = cfg.bridges.iter().map(|b| b.source.kind()).collect();
         assert_eq!(
             kinds,
-            ["serial", "serial", "tcp_client", "tcp_client", "canbus", "i2c", "gpio", "onewire", "bluetooth", "pty", "unix_socket"]
+            [
+                "serial",
+                "serial",
+                "tcp_client",
+                "tcp_client",
+                "canbus",
+                "i2c",
+                "gpio",
+                "onewire",
+                "bluetooth",
+                "pty",
+                "unix_socket"
+            ]
         );
         assert!(cfg.metrics.is_some() && cfg.http_api.unwrap().auth.is_some());
     }

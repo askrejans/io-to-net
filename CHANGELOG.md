@@ -2,6 +2,8 @@
 
 ## 0.2.1
 
+- Build server and client-certificate verification with the configured rustls provider. The Linux build continues to use ring.
+
 - Refresh the Linux dependencies, including serde_json 1.0.157. Existing configuration and wire formats are unchanged.
 
 ## 0.2.0
