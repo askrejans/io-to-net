@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Refresh the Linux dependencies, including serde_json 1.0.157. Existing configuration and wire formats are unchanged.
+
 ## 0.2.0
 
 A rewrite of the data path, plus a web dashboard and packaging. See
