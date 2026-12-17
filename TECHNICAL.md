@@ -130,7 +130,7 @@ The registry is rendered on each scrape; there is no global metrics state.
 | Bridge shut down when its source failed; listener rebound each time | Clients dropped on every USB glitch | Listener and clients outlive the source |
 | API and metrics on `0.0.0.0` by default, no CSRF guard | Anyone on the LAN could restart bridges | Loopback default, token, `X-Requested-With` |
 | `spawn_blocking` serial reads cancelled at shutdown | Error spam and an unclean port close | OS threads with stop flags |
-| Dependencies: OpenSSL via native-tls, unmaintained `rustls-pemfile`, global `prometheus` registry, `async-trait`, 11 `cargo audit` findings | Larger attack surface | rustls + ring only, pki-types PEM, hand-rendered metrics, native async traits; `cargo audit` clean |
+| Dependencies: OpenSSL via native-tls, unmaintained `rustls-pemfile`, global `prometheus` registry, `async-trait`, 11 `cargo audit` findings | Larger attack surface | rustls with the explicit AWS-LC provider, pki-types PEM, hand-rendered metrics and native async traits |
 | Wrong repository URL, fpm-based packaging (amd64 only) | — | `askrejans/io-to-net`; deb/rpm x86-64 + arm64, Windows zip, macOS tarballs, Homebrew |
 | Firmware: drifting client counter, blocking 2 s token wait, Nagle on, ESP8266 debug on the data UART, unpinned platforms | Lockouts, lost UART data, latency | Live-slot counting, non-blocking token, TCP_NODELAY, debug on UART1, `espressif32@8.0.0` / `espressif8266@4.2.1` |
 

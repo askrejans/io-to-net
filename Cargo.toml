@@ -38,8 +38,8 @@ chrono = { version = "0.4.45", default-features = false, features = ["clock", "s
 # sysfs enumeration on Linux (USB IDs included), so no libudev dependency
 serialport = { version = "4.10.1", default-features = false }
 
-rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
-tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring", "tls12"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12", "logging"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws_lc_rs", "tls12"] }
 rcgen = "0.14.10"
 tokio-tungstenite = { version = "0.30.0", default-features = false, features = ["handshake"] }
 
