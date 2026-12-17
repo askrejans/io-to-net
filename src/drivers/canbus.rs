@@ -199,7 +199,8 @@ mod linux {
                                 extended: frame.is_extended(),
                                 data: frame.data().to_vec(),
                             };
-                            let now = chrono::Utc::now().timestamp_millis() as u64;
+                            let now = (time::OffsetDateTime::now_utc().unix_timestamp_nanos()
+                                / 1_000_000) as u64;
                             if tx.blocking_send(encode(cfg.format, &f, now)).is_err() {
                                 break;
                             }

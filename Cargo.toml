@@ -1,6 +1,6 @@
 [package]
 name = "io-to-net"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2024"
 rust-version = "1.89"
 authors = ["askrejans"]
@@ -33,7 +33,7 @@ thiserror = "2.0.21"
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json"] }
 uuid = { version = "1.28.0", features = ["v4", "serde"] }
-chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
+time = "0.3.45"
 
 # sysfs enumeration on Linux (USB IDs included), so no libudev dependency
 serialport = { version = "4.10.1", default-features = false }

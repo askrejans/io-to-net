@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Use the time crate for certificate validity and Linux CAN reception timestamps. Preserve millisecond timestamps and existing transport formats.
+
 ## 0.2.1
 
 - Use the explicit AWS-LC provider for rustls server and client-certificate verification. Existing certificate files and mutual TLS settings are unchanged.

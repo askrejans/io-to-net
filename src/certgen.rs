@@ -1,7 +1,6 @@
 use std::path::Path;
 
 use anyhow::{Context, Result};
-use chrono::Datelike;
 use rcgen::{CertificateParams, DistinguishedName, DnType, KeyPair, SanType};
 use tracing::info;
 
@@ -31,12 +30,11 @@ pub fn generate_cert(out_dir: &Path, cn: &str, days: u32) -> Result<()> {
     ];
 
     // Validity period
-    let now = chrono::Utc::now();
-    let future = now + chrono::Duration::days(days as i64);
+    let now = time::OffsetDateTime::now_utc();
+    let future = now + time::Duration::days(days as i64);
 
-    params.not_before = rcgen::date_time_ymd(now.year(), now.month() as u8, now.day() as u8);
-    params.not_after =
-        rcgen::date_time_ymd(future.year(), future.month() as u8, future.day() as u8);
+    params.not_before = rcgen::date_time_ymd(now.year(), now.month() as u8, now.day());
+    params.not_after = rcgen::date_time_ymd(future.year(), future.month() as u8, future.day());
 
     params.is_ca = rcgen::IsCa::Ca(rcgen::BasicConstraints::Unconstrained);
 
