@@ -1,6 +1,6 @@
 [package]
 name = "io-to-net"
-version = "0.2.2"
+version = "0.2.3"
 edition = "2024"
 rust-version = "1.89"
 authors = ["askrejans"]
@@ -17,8 +17,8 @@ path = "src/main.rs"
 
 [features]
 default = ["bluetooth"]
-# BLE GATT sources (btleplug; needs D-Bus on Linux)
-bluetooth = ["dep:btleplug"]
+# BLE GATT sources (btleplug; talks to BlueZ over D-Bus on Linux)
+bluetooth = ["dep:btleplug", "dep:dbus"]
 
 [dependencies]
 tokio = { version = "1.54.0", features = ["rt-multi-thread", "macros", "net", "io-util", "time", "signal", "sync", "fs"] }
@@ -50,9 +50,11 @@ ratatui = "0.30.2"
 btleplug = { version = "0.13.5", optional = true }
 
 [target.'cfg(unix)'.dependencies]
-nix = { version = "0.31.3", features = ["term", "fs", "signal", "poll"] }
+nix = { version = "0.32.0", features = ["term", "fs", "signal", "poll"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
+# Static libdbus for btleplug, so the packages need no extra system library
+dbus = { version = "0.9.12", features = ["vendored"], optional = true }
 i2cdev = "0.6.2"
 gpio-cdev = "0.6.0"
 socketcan = "4.0.0"

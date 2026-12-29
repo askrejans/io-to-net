@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.3 - 2026-12-29
+
+- Bring back macOS and Windows packages next to Linux; all platforms now share one version.
+- Install with one command: `curl -fsSL https://g86racing.com/packages/install.sh | sh -s -- io-to-net`.
+- Package upgrades restart a running service. Before, an upgrade stopped and disabled it.
+- A new installation gets a ready `/etc/io-to-net/config.toml` instead of only the example. Existing settings are kept.
+- Linux packages include Bluetooth support without needing the libdbus library.
+- Update all dependencies, including nix 0.32. Settings, topics and data formats are unchanged.
+- Replace the package builder with a shorter one that needs no Docker, and add the licence texts of all linked crates to every package.
+
 ## 0.2.2
 
 - Use the time crate for certificate validity and Linux CAN reception timestamps. Preserve millisecond timestamps and existing transport formats.

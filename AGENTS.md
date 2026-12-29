@@ -37,7 +37,7 @@ src/scan/          --scan (serial ports with USB selectors, I²C, GPIO, BLE)
 web/               dashboard, embedded with include_str!
 firmware/          ESP32 / ESP32-S3 / ESP8266 Wi-Fi node (PlatformIO)
 config/example.toml   every source/transport; tests parse every block
-systemd/, scripts/build_packages.sh, Cross.toml
+systemd/, scripts/build_packages.sh + package.env
 ```
 
 ## Commands

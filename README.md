@@ -66,21 +66,37 @@ per poll, measured with ecu-to-mqtt over TCP. io-to-net 0.1 managed 9 Hz.
 
 ## Install
 
+**Linux and macOS**, one command:
+
 ```bash
-# Debian / Ubuntu / Raspberry Pi OS (amd64, arm64)
-sudo apt install ./io-to-net_0.2.0_arm64.deb
-# Fedora / RHEL
-sudo dnf install ./io-to-net-0.2.0-1.aarch64.rpm
-# macOS
-brew install askrejans/g86racing/io-to-net
-# From source (Rust 1.89+; Linux BLE needs libdbus-1-dev)
-cargo install --path .                       # or: --no-default-features (no BLE)
+curl -fsSL https://g86racing.com/packages/install.sh | sh -s -- io-to-net
 ```
 
-Packages are on the [releases page](https://github.com/askrejans/io-to-net/releases).
-The deb/rpm installs `/etc/io-to-net/config.toml`, a hardened
-`io-to-net.service`, and a service user in the `dialout`, `tty`, `gpio`,
-`i2c` and `bluetooth` groups (whichever of them exist).
+It adds the signed G86 package repository (APT for Debian, Ubuntu and Raspberry
+Pi OS, DNF for Fedora/RHEL, Homebrew on macOS), so later versions arrive with
+your normal system updates. 64-bit ARM and x86 are supported.
+
+**Linux service.** Check the settings, then start it:
+
+```bash
+sudo nano /etc/io-to-net/config.toml
+sudo systemctl enable --now io-to-net
+journalctl -u io-to-net -f
+```
+
+The package creates `/etc/io-to-net/config.toml` from the commented example, a
+hardened systemd unit and the `io-to-net` service account (groups `dialout`, `tty`, `gpio` and `i2c`).
+Upgrades keep your settings and restart a running service.
+
+**Windows**: unzip the [Windows download](https://github.com/askrejans/io-to-net/releases/latest),
+copy `config.toml.example` to `config.toml` and run
+`io-to-net.exe --config config.toml`. [NSSM](https://nssm.cc) can run it as a service.
+
+**Without the repository**: every [release](https://github.com/askrejans/io-to-net/releases/latest)
+has `.deb`, `.rpm` and portable archives with `SHA256SUMS`.
+
+**From source** (Rust 1.89+): `cargo install --path .`, or add
+`--no-default-features` to leave Bluetooth out.
 
 ## Quick start
 
